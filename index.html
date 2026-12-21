@@ -52,11 +52,10 @@ let cartCount = 0;
 const q = (searchInput.value || '').toLowerCase();
 const filtered = items.filter(([emoji, name, cat]) => {
 const matchCat = activeCat === 'All' || cat === activeCat;
-const matchSearch = name.toLowerCase().includes(q) || cat.toLowerCase().includes(q);
-return matchCat && matchSearch;
+const matchSearch = name.toLowerCase().includes(q) || cat.toLowerCase().includes(q);return matchCat && matchSearch;>
 });
 ​grid.innerHTML = filtered.map(([emoji, name, cat, price]) => {
-return <div class="card"> <span class="emoji">${emoji}</span> <h3>${name}</h3> <p class="muted">${cat} (${price})</p> <button onclick="addToCart()">Add to Cart</button> </div>;
+return (<div class="card"> <span class="emoji">${emoji}</span> <h3>${name}</h3> <p class="muted">${cat} (${price})</p> <button onclick="addToCart()">Add to Cart</button> </div>;)
 }).join('');
 }
 ​function addToCart() {
