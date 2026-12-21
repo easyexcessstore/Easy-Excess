@@ -26,6 +26,52 @@
 <h2>Popular essentials</h2><section id="products" class="grid"></section>
 <section class="cart"><h2>Your cart <span id="count" class="muted">(0 items)</span></h2><div id="cartitems" class="muted">Your cart is empty. Add something you need.</div><div id="total" class="price"></div><button id="checkout" class="primary checkout">Continue to checkout</button><p class="notice">Demo preview only. No real order or payment is processed. Online payment options will be connected after secure merchant and backend setup. Cash on delivery is not available.</p></section>
 <footer>Easy Excess · Simple shopping, everyday comfort.</footer></main>
-<script>
-const items=[['🍎','Apples','Fruits','₹120 / kg'],['🍌','Bananas','Fruits','₹50 / dozen'],['🍅','Tomatoes','Vegetables','₹35 / kg'],['🥔','Potatoes','Vegetables','₹30 / kg'],['🥛','Fresh milk','Dairy','₹32 / 500 ml'],['🧈','Butter','Dairy','₹58 / pack'],['🍚','Rice','Essentials','₹65 / kg'],['🧼','Bath soap','Essentials','₹35 / piece']];let cart={},category='All';const products=document.querySelector('#products');function render(){products.innerHTML='';items.forEach((p,i)=>{if((category==='All'||p[2]===category)&&p[1].toLowerCase().includes(document.querySelector('#search').value.toLowerCase())){let d=document.createElement('article');d.className='product';d.innerHTML=`<div class="emoji">${p[0]}</div><h3>${p[1]}</h3><div class="muted">${p[2]}</div><div class="price">${p[3]}</div><button class="add">${cart[i]?'Add another':'Add to cart'}</button>`;d.querySelector('button').onclick=()=>{cart[i]=(cart[i]||0)+1;renderCart();render()};products.append(d)}}}function renderCart(){let el=document.querySelector('#cartitems'),keys=Object.keys(cart);document.querySelector('#count').textContent=`(${keys.reduce((s,k)=>s+cart[k],0)} items)`;el.innerHTML='';if(!keys.length){el.textContent='Your cart is empty. Add something you need.';document.querySelector('#total').textContent='';return}keys.forEach(k=>{let p=items[k],row=document.createElement('div');row.className='cartline';row.innerHTML=`<span>${p[0]} ${p[1]} <span class="muted">× ${cart[k]}</span></span><span class="qty"><button aria-label="Remove one">−</button> <button aria-label="Add one">+</button></span>`;row.querySelectorAll('button')[0].onclick=()=>{cart[k]--;if(!cart[k])delete cart[k];renderCart();render()};row.querySelectorAll('button')[1].onclick=()=>{cart[k]++;renderCart();render()};el.append(row)});document.querySelector('#total').textContent='Items added: '+keys.reduce((s,k)=>s+cart[k],0)}document.querySelectorAll('.cat').forEach(b=>b.onclick=()=>{document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;render()});document.querySelector('#search').oninput=render;document.querySelector('#checkout').onclick=()=>alert(Object.keys(cart).length?'Checkout preview only. Secure online payments are not connected yet.':'Your cart is empty. Add an item first.');render();renderCart();
-</script></body></html>
+Updated script for index.html
+​Replace the existing <script>...</script> block on lines 29–31
+​<script>
+const items = [
+// Fruits
+['🍎', 'Apples', 'Fruits', '₹120 / kg'],
+['🍌', 'Bananas', 'Fruits', '₹50 / dozen'],
+['🥭', 'Mangoes', 'Fruits', '₹150 / kg'],
+['🍊', 'Oranges', 'Fruits', '₹80 / kg'],
+// Vegetables
+['🍅', 'Tomatoes', 'Vegetables', '₹40 / kg'],
+['🥔', 'Potatoes', 'Vegetables', '₹30 / kg'],
+['🧅', 'Onions', 'Vegetables', '₹35 / kg'],
+['🥕', 'Carrots', 'Vegetables', '₹50 / kg'],
+// Stationery
+['📓', 'Notebook', 'Stationery', '₹60'],
+['🖊️', 'Ball Pen Pack', 'Stationery', '₹40'],
+['✏️', 'Pencils (Pack of 10)', 'Stationery', '₹50'],
+['📏', 'Ruler', 'Stationery', '₹20']
+];
+​const grid = document.getElementById('products');
+const searchInput = document.getElementById('search');
+const countEl = document.getElementById('count');
+let activeCat = 'All';
+let cartCount = 0;
+​function render() {
+const q = (searchInput.value || '').toLowerCase();
+const filtered = items.filter(([emoji, name, cat]) => {
+const matchCat = activeCat === 'All' || cat === activeCat;
+const matchSearch = name.toLowerCase().includes(q) || cat.toLowerCase().includes(q);
+return matchCat && matchSearch;
+});
+​grid.innerHTML = filtered.map(([emoji, name, cat, price]) => &lt;div class="card"&gt; &lt;div class="emoji"&gt;${emoji}&lt;/div&gt; &lt;h3&gt;${name}&lt;/h3&gt; &lt;p class="muted"&gt;${cat}&lt;/p&gt; &lt;div class="price"&gt;${price}&lt;/div&gt; &lt;button onclick="addToCart()"&gt;Add to cart&lt;/button&gt; &lt;/div&gt;).join('');
+}
+​function addToCart() {
+cartCount++;
+countEl.textContent = (${cartCount} ${cartCount === 1 ? 'item' : 'items'});
+}
+​document.querySelectorAll('.cat').forEach(btn => {
+btn.addEventListener('click', () => {
+document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+activeCat = btn.dataset.cat;
+render();
+});
+});
+​searchInput.addEventListener('input', render);
+render();
+  </script>
