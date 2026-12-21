@@ -1,75 +1,657 @@
-<!doctype html>
-<html lang="en"><head></head>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Easy Excess",
-  "url": "https://areebrizvi000-byte.github.io/Easy-Excess/",
-  "founder": {
-    "@type": "Person",
-    "name": "Areeb Rizvi",
-  "image":https://photos.app.goo.gl/PWC4diRunAZmHLfXA
-  }
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<title>Easy Excess | Shop Smart. Live Better.</title>
+
+<style>
+:root {
+--bg:#f7f6ef;
+--card:#fffefa;
+--green:#718b70;
+--dark:#26352c;
+--muted:#778078;
+--line:#e7e8dc;
 }
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--dark);
+font-family:Arial,sans-serif;
+}
+
+header{
+position:sticky;
+top:0;
+z-index:5;
+background:#f7f6eff5;
+padding:13px 17px;
+border-bottom:1px solid var(--line);
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:21px;
+font-weight:bold;
+}
+
+.logo{
+width:42px;
+height:42px;
+border-radius:14px;
+background:var(--green);
+color:white;
+display:grid;
+place-items:center;
+font-size:24px;
+}
+
+.tag{
+font-size:11px;
+color:var(--muted);
+font-weight:normal;
+}
+
+main{
+max-width:760px;
+margin:auto;
+padding:17px;
+}
+
+.hero{
+background:#e9eee4;
+padding:25px 20px;
+border-radius:24px;
+margin:10px 0 20px;
+}
+
+.hero small{
+font-weight:bold;
+color:#62765f;
+}
+
+.hero h1{
+font-size:33px;
+line-height:1.15;
+margin:12px 0;
+}
+
+.hero p{color:#5e6c5f}
+
+.pill{
+display:inline-block;
+background:white;
+padding:9px 14px;
+border-radius:30px;
+font-size:12px;
+}
+
+.search{
+width:100%;
+padding:15px;
+border:1px solid var(--line);
+border-radius:14px;
+font-size:15px;
+margin-bottom:15px;
+}
+
+.categories{
+display:flex;
+gap:9px;
+overflow-x:auto;
+padding-bottom:15px;
+}
+
+.cat{
+white-space:nowrap;
+padding:10px 15px;
+border-radius:25px;
+border:1px solid var(--line);
+background:white;
+}
+
+.cat.active{
+background:var(--green);
+color:white;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.product{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:18px;
+padding:12px;
+}
+
+.photo{
+height:105px;
+background:#f0f1e9;
+border-radius:13px;
+display:grid;
+place-items:center;
+font-size:48px;
+}
+
+.product h3{
+font-size:15px;
+margin:10px 0 4px;
+}
+
+.muted{
+font-size:12px;
+color:var(--muted);
+}
+
+.price{
+font-weight:bold;
+margin:10px 0;
+}
+
+button{cursor:pointer}
+
+.add,.primary{
+border:0;
+background:var(--green);
+color:white;
+padding:12px;
+border-radius:11px;
+font-weight:bold;
+}
+
+.add{width:100%}
+
+.section{
+margin-top:22px;
+background:white;
+border:1px solid var(--line);
+border-radius:19px;
+padding:16px;
+}
+
+.cartline{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:12px 0;
+border-bottom:1px solid var(--line);
+}
+
+.qty{
+display:flex;
+align-items:center;
+gap:9px;
+}
+
+.qty button{
+background:white;
+border:1px solid var(--line);
+border-radius:7px;
+padding:6px 11px;
+}
+
+.field{margin:13px 0}
+
+.field label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin-bottom:6px;
+}
+
+.field input,.field textarea{
+width:100%;
+padding:13px;
+border:1px solid var(--line);
+border-radius:11px;
+font:inherit;
+background:#fffefa;
+}
+
+.field textarea{
+min-height:85px;
+resize:vertical;
+}
+
+.full{
+width:100%;
+margin-top:12px;
+}
+
+.upi-card{
+background:#f0f3eb;
+border:1px solid var(--line);
+border-radius:14px;
+padding:15px;
+margin-top:12px;
+}
+
+.notice{
+font-size:12px;
+color:var(--muted);
+line-height:1.6;
+}
+
+footer{
+text-align:center;
+padding:28px;
+font-size:12px;
+color:var(--muted);
+}
+
+.hidden{display:none}
+
+@media(min-width:600px){
+.grid{
+grid-template-columns:repeat(3,minmax(0,1fr));
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<div class="logo">e</div>
+<div>
+easy excess
+<div class="tag">Shop Smart. Live Better.</div>
+</div>
+</div>
+</header>
+
+<main>
+
+<section class="hero">
+<small>YOUR EVERYDAY STORE</small>
+<h1>A little easier,<br>every day.</h1>
+<p>Daily essentials, groceries and more — made simple.</p>
+<span class="pill">Serving Mittai · Dewa · 225301</span>
+</section>
+
+<input
+id="search"
+class="search"
+placeholder="Search groceries and essentials..."
+>
+
+<div class="categories">
+<button class="cat active" data-cat="All">All</button>
+<button class="cat" data-cat="Fruits">Fruits</button>
+<button class="cat" data-cat="Vegetables">Vegetables</button>
+<button class="cat" data-cat="Dairy">Dairy</button>
+<button class="cat" data-cat="Essentials">Essentials</button>
+<button class="cat" data-cat="Stationery">Stationery</button>
+</div>
+
+<h2>Popular essentials</h2>
+<section class="grid" id="products"></section>
+
+<section class="section">
+
+<h2>Your cart <span id="count" class="muted">(0 items)</span></h2>
+
+<div id="cartitems">Your cart is empty.</div>
+
+<div id="subtotal" class="price"></div>
+<div id="delivery" class="muted"></div>
+<div id="total" class="price"></div>
+
+</section>
+
+<section class="section">
+
+<h2>Delivery details</h2>
+
+<div class="field">
+<label>Customer name</label>
+<input id="customer" placeholder="Enter your full name">
+</div>
+
+<div class="field">
+<label>Mobile number</label>
+<input id="phone" type="tel" maxlength="10"
+placeholder="10-digit mobile number">
+</div>
+
+<div class="field">
+<label>Complete delivery address</label>
+<textarea id="address"
+placeholder="House number, village, landmark..."></textarea>
+</div>
+
+<div class="field">
+<label>PIN code</label>
+<input id="pincode" value="225301" maxlength="6">
+</div>
+
+<h3>Payment method</h3>
+
+<div class="upi-card">
+
+<label>
+<input type="radio" name="payment" value="UPI" checked>
+<strong> UPI Payment</strong>
+</label>
+
+<p class="muted">
+Pay using your preferred UPI application.
+</p>
+
+<div class="field">
+<label>UPI ID</label>
+<input id="upiId"
+placeholder="Business UPI ID not configured"
+disabled>
+</div>
+
+</div>
+
+<button class="primary full" id="placeOrder">
+Continue to UPI Payment
+</button>
+
+<p class="notice">
+Online payment only. Cash on Delivery is unavailable.
+UPI payment is currently in demo mode.
+A verified merchant payment integration is required
+before accepting real orders.
+</p>
+
+<div id="result" class="notice"></div>
+
+</section>
+
+<footer>
+Easy Excess · Simple shopping, everyday comfort.
+<br>
+Mittai, Dewa, Uttar Pradesh · 225301
+</footer>
+
+</main>
+
+<script>
+
+// PRODUCT LIST
+
+const productsData = [
+["🍎","Apples","Fruits",120,"kg"],
+["🍌","Bananas","Fruits",50,"dozen"],
+["🥭","Mangoes","Fruits",150,"kg"],
+["🍊","Oranges","Fruits",80,"kg"],
+
+["🍅","Tomatoes","Vegetables",40,"kg"],
+["🥔","Potatoes","Vegetables",30,"kg"],
+["🧅","Onions","Vegetables",35,"kg"],
+["🥕","Carrots","Vegetables",50,"kg"],
+
+["🥛","Milk","Dairy",30,"packet"],
+["🧈","Butter","Dairy",60,"pack"],
+["🧀","Cheese","Dairy",100,"pack"],
+["🥣","Curd","Dairy",35,"pack"],
+
+["🍚","Rice","Essentials",60,"kg"],
+["🌾","Wheat Flour","Essentials",40,"kg"],
+["🫗","Cooking Oil","Essentials",150,"litre"],
+["🧂","Salt","Essentials",25,"pack"],
+
+["📓","Notebook","Stationery",60,"piece"],
+["🖊️","Ball Pen Pack","Stationery",40,"pack"],
+["✏️","Pencils","Stationery",50,"pack"],
+["📏","Ruler","Stationery",20,"piece"]
+];
+
+let cart = {};
+let activeCat = "All";
+
+const grid = document.getElementById("products");
+
+// SHOW PRODUCTS
+
+function renderProducts(){
+
+const query =
+document.getElementById("search").value.toLowerCase();
+
+const filtered = productsData.filter(item => {
+
+const categoryMatch =
+activeCat === "All" || item[2] === activeCat;
+
+const searchMatch =
+item[1].toLowerCase().includes(query) ||
+item[2].toLowerCase().includes(query);
+
+return categoryMatch && searchMatch;
+
+});
+
+if(filtered.length === 0){
+grid.innerHTML = "<p>No products found.</p>";
+return;
+}
+
+grid.innerHTML = filtered.map(item => `
+
+<div class="product">
+
+<div class="photo">${item[0]}</div>
+
+<h3>${item[1]}</h3>
+
+<div class="muted">${item[2]}</div>
+
+<div class="price">
+₹${item[3]} / ${item[4]}
+</div>
+
+<button class="add"
+onclick="addToCart('${item[1]}')">
+Add to Cart
+</button>
+
+</div>
+
+`).join("");
+
+}
+
+// ADD PRODUCT
+
+function addToCart(name){
+
+cart[name] = (cart[name] || 0) + 1;
+
+updateCart();
+
+}
+
+// CHANGE QUANTITY
+
+function changeQty(name,change){
+
+cart[name] = (cart[name] || 0) + change;
+
+if(cart[name] <= 0){
+delete cart[name];
+}
+
+updateCart();
+
+}
+
+// CART CALCULATION
+
+function updateCart(){
+
+let count = 0;
+let subtotal = 0;
+
+const entries = Object.entries(cart);
+
+const container =
+document.getElementById("cartitems");
+
+if(entries.length === 0){
+
+container.innerHTML = "Your cart is empty.";
+
+}
+
+else{
+
+container.innerHTML = entries.map(([name,qty]) => {
+
+const item =
+productsData.find(p => p[1] === name);
+
+count += qty;
+subtotal += item[3] * qty;
+
+return `
+
+<div class="cartline">
+
+<div>
+<strong>${name}</strong>
+<div class="muted">₹${item[3]} / ${item[4]}</div>
+</div>
+
+<div class="qty">
+
+<button onclick="changeQty('${name}',-1)">−</button>
+
+<strong>${qty}</strong>
+
+<button onclick="changeQty('${name}',1)">+</button>
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+const deliveryCharge = subtotal > 0 ? 0 : 0;
+
+document.getElementById("count").textContent =
+`(${count} items)`;
+
+document.getElementById("subtotal").textContent =
+subtotal ? `Subtotal: ₹${subtotal}` : "";
+
+document.getElementById("delivery").textContent =
+subtotal ? "Delivery charge: To be confirmed" : "";
+
+document.getElementById("total").textContent =
+subtotal ? `Estimated total: ₹${subtotal + deliveryCharge}` : "";
+
+}
+
+// CATEGORY FILTER
+
+document.querySelectorAll(".cat").forEach(button => {
+
+button.addEventListener("click",() => {
+
+document.querySelectorAll(".cat").forEach(b =>
+b.classList.remove("active")
+);
+
+button.classList.add("active");
+
+activeCat = button.dataset.cat;
+
+renderProducts();
+
+});
+
+});
+
+// SEARCH
+
+document.getElementById("search").addEventListener(
+"input",renderProducts
+);
+
+// CHECKOUT
+
+document.getElementById("placeOrder").addEventListener(
+"click",() => {
+
+const name =
+document.getElementById("customer").value.trim();
+
+const phone =
+document.getElementById("phone").value.trim();
+
+const address =
+document.getElementById("address").value.trim();
+
+const pin =
+document.getElementById("pincode").value.trim();
+
+const result =
+document.getElementById("result");
+
+if(Object.keys(cart).length === 0){
+alert("Please add products to your cart.");
+return;
+}
+
+if(!name){
+alert("Please enter your name.");
+return;
+}
+
+if(!/^[6-9]\d{9}$/.test(phone)){
+alert("Enter a valid 10-digit mobile number.");
+return;
+}
+
+if(!address){
+alert("Please enter delivery address.");
+return;
+}
+
+if(!/^\d{6}$/.test(pin)){
+alert("Enter a valid PIN code.");
+return;
+}
+
+const subtotal = productsData.reduce((sum,item) => {
+return sum + item[3] * (cart[item[1]] || 0);
+},0);
+
+result.textContent =
+"Checkout details validated. Estimated amount: ₹" +
+subtotal +
+". UPI merchant account is not connected yet. " +
+"No payment has been initiated and no order is confirmed.";
+
+});
+
+renderProducts();
+updateCart();
+
 </script>
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6ef"><title>Easy Excess | Shop Smart. Live Better.</title>
-<style>
-:root{--bg:#f7f6ef;--card:#fffefa;--green:#718b70;--dark:#26352c;--muted:#778078;--line:#e7e8dc;--orange:#d99a62}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}header{position:sticky;top:0;background:#f7f6eff2;backdrop-filter:blur(12px);padding:15px 18px;border-bottom:1px solid var(--line);z-index:2}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px}.logo{width:38px;height:38px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;font-size:21px}.tag{font-size:11px;color:var(--muted);font-weight:500}main{max-width:760px;margin:auto;padding:18px}.hero{background:#e9eee4;border-radius:24px;padding:24px 20px;margin:8px 0 20px}.hero small{color:#62765f;font-weight:700;letter-spacing:.08em}.hero h1{font-size:30px;line-height:1.13;margin:10px 0}.hero p{color:#5e6c5f;margin:0 0 17px}.pill{display:inline-block;background:#fffefa;color:#536b51;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:700}.search{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:white;font-size:15px;margin:0 0 17px}.categories{display:flex;gap:9px;overflow:auto;padding:0 0 16px}.cat{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:9px 14px;background:#fffefa;color:var(--dark)}.cat.active{background:var(--green);color:white;border-color:var(--green)}h2{font-size:19px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:13px}.emoji{height:88px;border-radius:14px;background:#f0f1e9;display:grid;place-items:center;font-size:43px}.product h3{font-size:15px;margin:11px 0 4px}.muted{font-size:12px;color:var(--muted)}.price{font-weight:800;margin:10px 0}.add,.primary{border:0;background:var(--green);color:white;border-radius:12px;padding:10px 14px;font-weight:700}.add{width:100%}.cart{margin-top:22px;background:#fffefa;border:1px solid var(--line);border-radius:20px;padding:16px}.cartline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.qty button{border:1px solid var(--line);background:white;border-radius:8px;padding:4px 9px}.checkout{display:block;width:100%;margin-top:14px;padding:13px}.notice{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}.hidden{display:none}footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px}@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero h1{font-size:38px}}
-</style></head>
-<body>
-  <header><div class="brand"><div class="logo">e</div><div>easy excess<div class="tag">Shop Smart. Live Better.</div></div></div></header>
-<main><section class="hero"><small>YOUR EVERYDAY STORE</small><h1>A little easier,<br>every day.</h1><p>Daily essentials, groceries and more — made simple.</p><span class="pill">Serving Mittai · Dewa · 225301</span></section>
-<input id="search" class="search" placeholder="Search groceries and essentials…" aria-label="Search products">
-<div class="categories"><button class="cat active" data-cat="All">All</button><button class="cat" data-cat="Fruits">Fruits</button><button class="cat" data-cat="Vegetables">Vegetables</button><button class="cat" data-cat="Dairy">Dairy</button><button class="cat" data-cat="Essentials">Essentials</button></div>
-<h2>Popular essentials</h2><section id="products" class="grid"></section>
-<section class="cart"><h2>Your cart <span id="count" class="muted">(0 items)</span></h2><div id="cartitems" class="muted">Your cart is empty. Add something you need.</div><div id="total" class="price"></div><button id="checkout" class="primary checkout">Continue to checkout</button><p class="notice">Demo preview only. No real order or payment is processed. Online payment options will be connected after secure merchant and backend setup. Cash on delivery is not available.</p></section>
-<footer>Easy Excess · Simple shopping, everyday comfort.</footer></main>
-<script>
-// Fruits
-['🍎', 'Apples', 'Fruits', '₹120 / kg'],
-['🍌', 'Bananas', 'Fruits', '₹50 / dozen'],
-['🥭', 'Mangoes', 'Fruits', '₹150 / kg'],
-['🍊', 'Oranges', 'Fruits', '₹80 / kg'],
-// Vegetables
-['🍅', 'Tomatoes', 'Vegetables', '₹40 / kg'],
-['🥔', 'Potatoes', 'Vegetables', '₹30 / kg'],
-['🧅', 'Onions', 'Vegetables', '₹35 / kg'],
-['🥕', 'Carrots', 'Vegetables', '₹50 / kg'],
-// Stationery
-['📓', 'Notebook', 'Stationery', '₹60'],
-['🖊️', 'Ball Pen Pack', 'Stationery', '₹40'],
-['✏️', 'Pencils (Pack of 10)', 'Stationery', '₹50'],
-['📏', 'Ruler', 'Stationery', '₹20']
-];
-​const grid = document.getElementById('products');
-const searchInput = document.getElementById('search');
-const countEl = document.getElementById('count');
-​let activeCat = 'All';
-let cartCount = 0;
-​function render() {
-const q = (searchInput.value || '').toLowerCase();
-const filtered = items.filter(([emoji, name, cat]) => {
-const matchCat = activeCat === 'All' || cat === activeCat;
-const matchSearch = name.toLowerCase().includes(q) || cat.toLowerCase().includes(q);return matchCat && matchSearch;>
-});
-​grid.innerHTML = filtered.map(([emoji, name, cat, price]) => {
-return (<div class="card"> <span class="emoji">${emoji}</span> <h3>${name}</h3> <p class="muted">${cat} (${price})</p> <button onclick="addToCart()">Add to Cart</button> </div>;)
-}).join('');
-}
-​function addToCart() {
-cartCount++;
-countEl.textContent = ;${cartCount} ${cartCount === 1 ? 'item' : 'items';
-)
-​document.querySelectorAll('.cat').forEach(btn => {
-btn.addEventListener('click', () => {
-document.querySelectorAll('.cat').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-activeCat = btn.dataset.cat;
-render();
-});
-});
-​searchInput.addEventListener('input', render);
-render();
-  </script>
+</body>
+</html>
